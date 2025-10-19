@@ -1,0 +1,124 @@
+{% extends "public/public_base.html" %}
+
+{% block content %}
+<style>
+    .page-header {
+        text-align: center;
+        padding: 4rem 0;
+        background-color: var(--light-gray-bg);
+        border-bottom: 1px solid var(--border-color);
+        /* Stretch header to screen edges by using negative margins */
+        margin: -1.5rem -1.5rem 4rem -1.5rem;
+    }
+    .page-header h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin: 0 0 1rem 0;
+    }
+    .page-header p {
+        font-size: 1.15rem;
+        color: var(--text-color);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .partners-grid {
+        display: grid;
+        /* This creates responsive columns that are at least 300px wide */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    .partner-card {
+        background: var(--white-color);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .partner-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .partner-logo-wrapper {
+        height: 80px; /* Fixed height for all logos */
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .partner-logo-wrapper img {
+        max-height: 100%;
+        max-width: 180px;
+        object-fit: contain;
+    }
+    .partner-card h3 {
+        color: var(--dark-color);
+        font-weight: 600;
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem 0;
+    }
+    .partner-card .description {
+        margin-bottom: 1.5rem;
+        min-height: 50px; /* Ensures cards have a similar height */
+    }
+    .partner-card .website-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: color 0.3s ease;
+    }
+     .partner-card .website-link:hover {
+        color: var(--primary-darker);
+     }
+
+     /* Responsive adjustments for smaller screens */
+     @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.5rem;
+        }
+        .page-header p {
+            font-size: 1rem;
+        }
+     }
+</style>
+
+<div class="page-header fade-in-up">
+    <h1>Our Valued Partners</h1>
+    <p>We collaborate with a network of world-class pharmaceutical companies to deliver excellence in healthcare.</p>
+</div>
+
+<div class="partners-grid">
+    <!-- This loop will now display partners correctly -->
+    {% for partner in partners %}
+    <div class="partner-card fade-in-up" style="animation-delay: {{ loop.index0 * 0.1 }}s;">
+        <div class="partner-logo-wrapper">
+            <img src="{{ url_for('static', filename='uploads/' + partner.logo_image) }}" alt="{{ partner.name }} Logo">
+        </div>
+        <h3>{{ partner.name }}</h3>
+        <p class="description">{{ partner.description }}</p>
+        <a href="{{ partner.website_link }}" target="_blank" class="website-link">Visit Website &rarr;</a>
+    </div>
+    {% else %}
+    <p style="grid-column: 1 / -1; text-align: center;">There are currently no partners to display. Please add partners in the admin panel.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+```
+
+---
+
+#### 2. التحقق من `app.py` (خطوة مهمة)
+
+السبب الأكيد لعدم ظهور الشركاء هو أن الكود في `app.py` لا يرسلهم. افتح ملف `app.py` وتأكد من أن الدالة (function) التي اسمها `partners()` تبدو **تمامًا** مثل هذا:
+
+```python
+@app.route('/partners')
+def partners():
+# هذا السطر يجلب كل الشركاء من قاعدة البيانات
+all_partners = Partner.query.order_by(Partner.name).all()
+# هذا السطر يرسلهم إلى القالب ليتم عرضهم
+return render_template('public/partners.html', title='Our Partners', partners=all_partners)
+

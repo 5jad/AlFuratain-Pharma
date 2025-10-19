@@ -1,0 +1,21 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 5rem auto; padding: 2rem; border: 1px solid #ddd; border-radius: 10px; background: white;">
+    <h1 style="text-align: center; color: var(--primary-color);">Admin Login</h1>
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary", style="width: 100%;") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

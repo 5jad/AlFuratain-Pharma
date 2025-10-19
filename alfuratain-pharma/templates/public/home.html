@@ -1,0 +1,324 @@
+{% extends "public/public_base.html" %}
+
+{% block content %}
+<style>
+    /* --- Main Header Section (Replaces Hero) --- */
+    .main-header {
+        text-align: center;
+        padding: 6rem 1.5rem 4rem 1.5rem; /* Increased top padding */
+    }
+    .main-header h1 {
+        font-size: 4rem; /* Larger font size */
+        color: var(--dark-color);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    .main-header .mission-text {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 2.5rem auto;
+        line-height: 1.8;
+        color: var(--text-color);
+    }
+    .main-header .btn {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        padding: 1rem 2rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 5px 15px rgba(26, 188, 156, 0.3);
+    }
+    .main-header .btn:hover {
+        transform: translateY(-5px);
+        background-color: var(--primary-darker);
+    }
+
+    /* --- Wave Divider --- */
+    .wave-divider {
+        position: relative;
+        height: 100px;
+        width: 100%;
+        overflow: hidden;
+    }
+    .wave-divider.top-wave {
+        transform: rotate(180deg);
+    }
+    .wave-divider svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* --- General Section Styles --- */
+    .section {
+        padding: 4rem 0;
+    }
+    .section.bg-light {
+        background-color: var(--light-gray-bg);
+    }
+    .section h2 {
+        text-align: center; font-size: 2.8rem; font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 2.5rem; color: var(--dark-color); position: relative; padding-bottom: 1rem;
+    }
+    .section h2::after {
+        content: ''; position: absolute; width: 80px; height: 4px;
+        bottom: 0; left: 50%; transform: translateX(-50%);
+        background-color: var(--primary-color); border-radius: 2px;
+    }
+
+    /* --- Goals Section (NEW DESIGN) --- */
+    .goals-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .goal-card {
+        background: var(--white-color);
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .goal-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+    .goal-card .icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    .goal-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: var(--dark-color);
+    }
+
+    /* --- News Section Styles --- */
+    .post-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    .post-card {
+        background: var(--white-color);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .post-card-image-wrapper {
+        height: 200px;
+        overflow: hidden;
+    }
+    .post-card-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    .post-card:hover .post-card-image-wrapper img {
+        transform: scale(1.05);
+    }
+    .post-card-content {
+        padding: 1.5rem;
+        flex-grow: 1; /* Allows content to fill space */
+    }
+    .post-card-link { text-decoration: none; color: inherit; }
+    .post-card h3 { margin-top: 0; color: var(--dark-color); line-height: 1.4; }
+    .post-meta { font-size: 0.9rem; color: #95a5a6; margin-bottom: 1rem; }
+
+    /* --- Partners Section Styles --- */
+    .partners-preview {
+        display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2.5rem;
+    }
+    .partner-link img {
+        max-height: 55px; max-width: 150px; opacity: 0.6;
+        transition: opacity 0.3s, transform 0.3s ease; filter: grayscale(100%);
+    }
+    .partner-link:hover img { opacity: 1; transform: scale(1.1); filter: grayscale(0%); }
+
+    .view-all-link {
+        display: block;
+        text-align: center;
+        margin-top: 2.5rem;
+        color: var(--primary-color);
+        font-weight: bold;
+        text-decoration: none;
+    }
+            /* --- Desktop Navigation --- */
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        /* --- Hamburger Menu (Mobile) --- */
+        .hamburger-menu {
+            display: none; /* Hidden on desktop */
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger-menu .bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--dark-color);
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .main-content { padding-top: 90px; }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+        }
+
+        /* ================== MEDIA QUERIES FOR RESPONSIVE DESIGN ================== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; /* Hide links by default */
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white-color);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex; /* Show links when hamburger is clicked */
+            }
+            .nav-links a {
+                padding: 1rem 1.5rem;
+                text-align: center;
+                width: 100%;
+            }
+            .hamburger-menu {
+                display: flex; /* Show hamburger menu */
+            }
+        }
+
+</style>
+
+<!-- ======================= NEW MAIN HEADER ======================= -->
+<div class="container">
+    <div class="main-header fade-in-up">
+        <h1>ALFURATAIN PHARMA</h1>
+        <p class="mission-text">
+            The office was established on January 10, 2024, in Najaf Al-Ashraf. Our mission is to become one of Iraq's top ten pharmaceutical importers and distributors, promoting healthier lives through outstanding products and services.
+        </p>
+        <a href="{{ url_for('contact') }}" class="btn">Contact Us Today</a>
+    </div>
+</div>
+
+<!-- ======================= OUR GOALS SECTION ======================= -->
+<div class="section fade-in-up" style="animation-delay: 0.2s;">
+    <div class="container">
+        <h2>Our Goals</h2>
+        <div class="goals-grid">
+            <div class="goal-card">
+                <div class="icon">&#127891;</div> <!-- Graduation Cap Emoji -->
+                <h3>Professional Development</h3>
+                <p>Supporting and developing medical professionals with the latest scientific advancements.</p>
+            </div>
+            <div class="goal-card">
+                <div class="icon">&#128147;</div> <!-- Beating Heart Emoji -->
+                <h3>Public Health</h3>
+                <p>Promoting public health awareness and educating patients on proper health practices.</p>
+            </div>
+            <div class="goal-card">
+                <div class="icon">&#129309;</div> <!-- Handshake Emoji -->
+                <h3>Strategic Partnerships</h3>
+                <p>Building partnerships with medical institutions to serve the healthcare sector.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================= WAVE DIVIDER ======================= -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M1440,21.2101911 C1200,1.48344968 960,1.48344968 720,21.2101911 C480,40.9369427 240,40.9369427 0,21.2101911 L0,120 L1440,120 L1440,21.2101911 Z" style="fill: #f8f9fa;"></path>
+    </svg>
+</div>
+
+<!-- ======================= LATEST NEWS SECTION ======================= -->
+<div class="section bg-light fade-in-up" style="animation-delay: 0.4s; padding-top: 2rem;">
+    <div class="container">
+        <h2>Latest News</h2>
+        <div class="post-grid">
+            {% if latest_posts %}
+            {% for post in latest_posts %}
+            <div class="post-card">
+                <a href="{{ url_for('post_detail', post_id=post.id) }}" class="post-card-link">
+                    {% if post.image_file %}
+                    <div class="post-card-image-wrapper">
+                        <img src="{{ url_for('static', filename='uploads/' + post.image_file) }}" alt="{{ post.title }}">
+                    </div>
+                    {% endif %}
+                    <div class="post-card-content">
+                        <p class="post-meta">{{ post.date_posted.strftime('%B %d, %Y') }}</p>
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.content | truncate(100) }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p style="text-align:center; grid-column: 1 / -1;">No news yet. Check back soon!</p>
+            {% endif %}
+        </div>
+        <a href="{{ url_for('news') }}" class="view-all-link">View All News &rarr;</a>
+    </div>
+</div>
+
+<!-- ======================= FEATURED PARTNERS SECTION (UPDATED) ======================= -->
+<div class="section bg-light fade-in-up" style="animation-delay: 0.6s;">
+    <div class="container">
+        <h2>Our Featured Partners</h2>
+        <div class="partners-preview">
+            {% if featured_partners %}
+            {% for partner in featured_partners %}
+            <!-- The image is now wrapped in a link -->
+            <a href="{{ partner.website_link }}" target="_blank" class="partner-link">
+                <img src="{{ url_for('static', filename='uploads/' + partner.logo_image) }}" alt="{{ partner.name }} Logo">
+            </a>
+            {% endfor %}
+            {% else %}
+            <p style="text-align:center;">No partners to display yet.</p>
+            {% endif %}
+        </div>
+        <a href="{{ url_for('partners') }}" class="view-all-link">View All Partners &rarr;</a>
+    </div>
+</div>
+{% endblock %}
+

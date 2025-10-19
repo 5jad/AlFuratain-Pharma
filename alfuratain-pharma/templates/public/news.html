@@ -1,0 +1,116 @@
+{% extends "public/public_base.html" %}
+
+{% block content %}
+<style>
+    .page-header {
+        text-align: center;
+        padding: 4rem 0;
+        background-color: var(--light-gray-bg);
+        border-bottom: 1px solid var(--border-color);
+    }
+    .page-header h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin: 0 0 1rem 0;
+    }
+    .page-header p {
+        font-size: 1.15rem;
+        color: var(--text-color);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .posts-grid-container {
+        padding: 5rem 0;
+    }
+    .post-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+    }
+    .post-card {
+        background: var(--white-color);
+        border-radius: 16px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .post-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    .post-card-image-wrapper {
+        height: 220px;
+        overflow: hidden;
+    }
+    .post-card-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .post-card:hover .post-card-image-wrapper img {
+        transform: scale(1.05);
+    }
+    .post-card-content {
+        padding: 1.5rem;
+    }
+    .post-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .post-card h3 {
+        margin-top: 0.5rem;
+        color: var(--dark-color);
+        line-height: 1.4;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    .post-meta {
+        font-size: 0.85rem;
+        color: #9CA3AF;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="page-header fade-in-up">
+    <div class="container">
+        <h1>News & Articles</h1>
+        <p>Stay updated with the latest news and insights from the ALFURATAIN PHARMA team.</p>
+    </div>
+</div>
+
+<div class="posts-grid-container fade-in-up" style="animation-delay: 0.2s;">
+    <div class="container">
+        <div class="post-grid">
+            {% for post in posts %}
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="post-card-link">
+                <div class="post-card">
+                    {% if post.image_file %}
+                    <div class="post-card-image-wrapper">
+                        <img src="{{ url_for('static', filename='uploads/' + post.image_file) }}" alt="{{ post.title }}">
+                    </div>
+                    {% endif %}
+                    <div class="post-card-content">
+                        <p class="post-meta">
+                            By <strong>{{ post.author.username }}</strong> &bull; {{ post.date_posted.strftime('%B %d, %Y') }}
+                        </p>
+                        <h3>{{ post.title }}</h3>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <p>No posts found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+<h2>{{ legend }}</h2>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.name.label }}
+        {{ form.name(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.description.label }}
+        {{ form.description(class="form-control", rows=4) }}
+    </div>
+    <div class="form-group">
+        {{ form.website_link.label }}
+        {{ form.website_link(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.logo_image.label }}<br>
+        {{ form.logo_image(class="form-control-file") }}
+        <small>Upload a new logo to replace the existing one (if editing).</small>
+    </div>
+    <div class="form-group">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('manage_partners') }}" style="margin-left: 1rem; color: var(--dark-color);">Cancel</a>
+    </div>
+</form>
+{% endblock %}

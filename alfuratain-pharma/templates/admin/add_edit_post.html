@@ -1,0 +1,31 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+<h2>{{ legend }}</h2>
+<!-- The enctype attribute is crucial for file uploads -->
+<form method="POST" action="" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.title.label(class="form-control-label") }}
+        {{ form.title(class="form-control") }}
+    </div>
+    <div class="form-group">
+        {{ form.content.label(class="form-control-label") }}
+        {{ form.content(class="form-control", rows=10) }}
+    </div>
+    <div class="form-group">
+        {{ form.image.label(class="form-control-label") }}
+        {{ form.image(class="form-control-file") }}
+    </div>
+    <!-- This is the new field for multiple gallery images -->
+    <div class="form-group">
+        {{ form.gallery.label(class="form-control-label") }}
+        {{ form.gallery(class="form-control-file") }}
+    </div>
+    <div class="form-group">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('manage_posts') }}" style="margin-left: 1rem; color: var(--dark-color);">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+

@@ -1,0 +1,213 @@
+{% extends "public/public_base.html" %}
+
+{% block content %}
+<style>
+    .post-full-wrapper {
+        padding-top: 3rem;
+    }
+    .post-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 3rem auto;
+    }
+    .post-title-full {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--dark-color);
+        margin: 0 0 1.5rem 0;
+    }
+    .post-meta-full {
+        font-size: 1rem;
+        color: var(--text-color);
+    }
+    .post-meta-full strong {
+        color: var(--dark-color);
+        font-weight: 600;
+    }
+
+    .post-image-full-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        height: 500px;
+        margin: 0 auto 4rem auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .post-image-full-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .post-content-full {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.15rem;
+        line-height: 1.9;
+    }
+    .post-content-full p {
+        margin-bottom: 1.5rem;
+    }
+
+    /* --- New Gallery Section --- */
+    .gallery-section {
+        margin-top: 4rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 4rem;
+    }
+    .gallery-header {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 2.5rem;
+    }
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    .gallery-image-link {
+        display: block;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+    }
+    .gallery-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .gallery-image-link:hover .gallery-image {
+        transform: scale(1.05);
+    }
+
+
+    .back-link-container {
+        text-align: center;
+        margin: 4rem 0;
+    }
+    .back-link {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+    }
+    .back-link:hover {
+        color: var(--primary-darker);
+    }
+        /* --- Desktop Navigation --- */
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        /* --- Hamburger Menu (Mobile) --- */
+        .hamburger-menu {
+            display: none; /* Hidden on desktop */
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger-menu .bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--dark-color);
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .main-content { padding-top: 90px; }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+        }
+
+        /* ================== MEDIA QUERIES FOR RESPONSIVE DESIGN ================== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; /* Hide links by default */
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white-color);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex; /* Show links when hamburger is clicked */
+            }
+            .nav-links a {
+                padding: 1rem 1.5rem;
+                text-align: center;
+                width: 100%;
+            }
+            .hamburger-menu {
+                display: flex; /* Show hamburger menu */
+            }
+        }
+
+</style>
+
+<div class="container">
+    <div class="post-full-wrapper fade-in-up">
+        <div class="post-header">
+            <h1 class="post-title-full">{{ post.title }}</h1>
+            <p class="post-meta-full">
+                Published by <strong>{{ post.author.username }}</strong> on {{ post.date_posted.strftime('%B %d, %Y') }}
+            </p>
+        </div>
+
+        {% if post.image_file %}
+        <div class="post-image-full-wrapper">
+            <img src="{{ url_for('static', filename='uploads/' + post.image_file) }}" alt="{{ post.title }}">
+        </div>
+        {% endif %}
+
+        <div class="post-content-full">
+            <p>
+                {{ post.content | safe | replace('\n', '<br>') }}
+            </p>
+        </div>
+
+        <!-- --- New Gallery Section --- -->
+        {% if gallery_images %}
+        <div class="gallery-section">
+            <h2 class="gallery-header">Image Gallery</h2>
+            <div class="image-gallery">
+                {% for image_filename in gallery_images %}
+                <a href="{{ url_for('static', filename='uploads/' + image_filename) }}" target="_blank" class="gallery-image-link">
+                    <img src="{{ url_for('static', filename='uploads/' + image_filename) }}" alt="Gallery Image" class="gallery-image">
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="back-link-container">
+            <a href="{{ url_for('news') }}" class="back-link">&larr; Back to All News</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
